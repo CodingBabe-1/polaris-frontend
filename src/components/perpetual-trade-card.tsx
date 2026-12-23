@@ -267,9 +267,9 @@ export function PerpetualTradeCard({
             <Button
               className="w-full"
               onClick={handleTrade}
-              disabled={busy || connecting || insufficientBalance}
+              disabled={busy || connecting || insufficientBalance || !state || !fee || !preview}
             >
-              {busy ? 'Confirming…' : connecting ? 'Connecting…' : 'Buy'}
+              {busy ? 'Confirming…' : connecting ? 'Connecting…' : `Buy ${side}`}
             </Button>
             {walletError && <p className="text-xs text-[var(--no)]">{walletError}</p>}
             {txError && <p className="text-xs text-[var(--no)]">{txError}</p>}
@@ -278,6 +278,12 @@ export function PerpetualTradeCard({
                 Confirmed: <span className="font-mono">{shortAddress(txResult)}</span>
               </p>
             )}
+          </div>
+        )}
+        {/* #255: same footer as TradeCard, open or terminated, when a side is non-zero. */}
+        {pos && (pos.yes > 0n || pos.no > 0n) && (
+          <div className="mt-4 border-t border-[var(--line)] pt-3 text-xs text-[var(--muted)]">
+            Your position: {stroopsToXlm(pos.yes.toString())} YES / {stroopsToXlm(pos.no.toString())} NO
           </div>
         )}
       </CardBody>
